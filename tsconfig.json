@@ -20,6 +20,7 @@
     ],
     "paths": {
       "@components/*": ["./src/components/*"],
+      "@hooks/*": ["./src/hooks/*"],
       "@providers/*": ["./src/providers/*"],
       "@/*": ["./src/*"]
     }
