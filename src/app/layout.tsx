@@ -1,4 +1,5 @@
 import { ThemeToggle } from '@components/theme-toggle'
+import { Toaster } from '@components/ui/toast'
 import { cn } from 'cn'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
@@ -33,6 +34,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </div>
 
           {children}
+
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

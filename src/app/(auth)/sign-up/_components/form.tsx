@@ -9,43 +9,16 @@ import {
   FieldLabel,
 } from '@components/ui/field'
 import { Input } from '@components/ui/input'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
-import { useForm } from 'react-hook-form'
-import { z } from 'zod'
-
-const signUpSchema = z
-  .object({
-    name: z.string().trim().min(1, 'Digite seu nome completo'),
-    email: z.email('Informe um e-mail válido'),
-    password: z.string().min(8, 'A senha deve ter pelo menos 8 caracteres'),
-    confirmPassword: z
-      .string()
-      .min(8, 'A senha deve ter pelo menos 8 caracteres'),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'As senhas não são iguais',
-    path: ['confirmPassword'],
-  })
+import { useSignUp } from '../_hooks/use-sign-up'
 
 export function Form() {
-  const form = useForm({
-    resolver: zodResolver(signUpSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
-    },
-  })
-
-  const handleSubmit = form.handleSubmit((data) => {
-    console.log(data)
-  })
+  const { form, handleSubmit, isLoading } = useSignUp()
 
   const {
     register,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form
 
   return (
@@ -100,7 +73,10 @@ export function Form() {
         </Field>
 
         <Field>
-          <Button type="submit">Criar conta</Button>
+          <Button type="submit" disabled={isSubmitting || isLoading}>
+            {isSubmitting && <Loader2 className="size-4 animate-spin" />}
+            Criar conta
+          </Button>
           <FieldDescription className="text-center">
             Já tem uma conta? <Link href="/sign-in">Entrar</Link>
           </FieldDescription>
