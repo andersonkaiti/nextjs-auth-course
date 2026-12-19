@@ -9,32 +9,15 @@ import {
   FieldLabel,
 } from '@components/ui/field'
 import { Input } from '@components/ui/input'
-import { zodResolver } from '@hookform/resolvers/zod'
 import Link from 'next/link'
-import { useForm } from 'react-hook-form'
-import { z } from 'zod'
-
-const signInSchema = z.object({
-  email: z.email('Informe um e-mail válido'),
-  password: z.string().min(1, 'Informe a senha'),
-})
+import { useSignIn } from '../_hooks/use-sign-in'
 
 export function Form() {
-  const form = useForm({
-    resolver: zodResolver(signInSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-    },
-  })
-
-  const handleSubmit = form.handleSubmit((data) => {
-    console.log(data)
-  })
+  const { form, handleSubmit, isLoading } = useSignIn()
 
   const {
     register,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form
 
   return (
@@ -66,7 +49,9 @@ export function Form() {
         </Field>
 
         <Field>
-          <Button type="submit">Entrar</Button>
+          <Button type="submit" disabled={isLoading || isSubmitting}>
+            Entrar
+          </Button>
           <FieldDescription className="text-center">
             Não tem uma conta? <Link href="/sign-up">Cadastre-se</Link>
           </FieldDescription>
