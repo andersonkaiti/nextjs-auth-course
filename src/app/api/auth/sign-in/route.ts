@@ -11,6 +11,11 @@ export const signInSchema = z.object({
   password: z.string().min(8).max(72),
 })
 
+const ONE_MINUTE = 60
+const ONE_HOUR = 60 * ONE_MINUTE
+const ONE_DAY = 24 * ONE_HOUR
+const SEVEN_DAYS = 7 * ONE_DAY
+
 export const POST = routeAdapter({
   schema: signInSchema,
   handler: async ({ email, password }) => {
@@ -19,11 +24,21 @@ export const POST = routeAdapter({
     const hashGateway = new HashGateway()
     const useCase = new SignInUseCase(usersRepository, authGateway, hashGateway)
 
-    const response = await useCase.execute({
+    const { accessToken } = await useCase.execute({
       email,
       password,
     })
 
-    return NextResponse.json(response, { status: 200 })
+    const response = new NextResponse(null, { status: 204 })
+
+    response.cookies.set('accessToken', accessToken, {
+      httpOnly: true,
+      maxAge: SEVEN_DAYS,
+      path: '/',
+      sameSite: 'strict',
+      secure: true,
+    })
+
+    return response
   },
 })
