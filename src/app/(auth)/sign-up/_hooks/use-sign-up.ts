@@ -1,6 +1,6 @@
 import { toast } from '@components/ui/toast'
 import { zodResolver } from '@hookform/resolvers/zod'
-import axios from 'axios'
+import axios, { isAxiosError } from 'axios'
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { useForm } from 'react-hook-form'
@@ -10,7 +10,10 @@ const signUpSchema = z
   .object({
     name: z.string().trim().min(1, 'Digite seu nome completo'),
     email: z.email('Informe um e-mail válido'),
-    password: z.string().min(8, 'A senha deve ter pelo menos 8 caracteres'),
+    password: z
+      .string()
+      .min(8, 'A senha deve ter pelo menos 8 caracteres')
+      .max(72, 'A senha deve ter no máximo 72 caracteres'),
     confirmPassword: z
       .string()
       .min(8, 'A senha deve ter pelo menos 8 caracteres'),
@@ -46,7 +49,14 @@ export function useSignUp() {
         })
 
         router.push('/sign-in')
-      } catch {
+      } catch (error) {
+        if (isAxiosError(error) && error.response?.status === 409) {
+          toast.add({
+            title: 'Este e-mail já está cadastrado!',
+            type: 'error',
+          })
+        }
+
         toast.add({
           title: 'Erro ao criar a sua conta!',
           type: 'error',

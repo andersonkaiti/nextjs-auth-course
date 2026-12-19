@@ -20,10 +20,12 @@
       }
     ],
     "paths": {
+      "@adapters/*": ["./src/adapters/*"],
       "@components/*": ["./src/components/*"],
       "@config/*": ["./src/config/*"],
-      "@database/*": ["./src/database/*"],
+      "@core/*": ["./src/core/*"],
       "@hooks/*": ["./src/hooks/*"],
+      "@infra/*": ["./src/infra/*"],
       "@providers/*": ["./src/providers/*"],
       "@/*": ["./src/*"]
     }

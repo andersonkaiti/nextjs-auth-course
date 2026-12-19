@@ -37,7 +37,8 @@
         }
       },
       "suspicious": {
-        "noArrayIndexKey": "off"
+        "noArrayIndexKey": "off",
+        "noConfusingVoidType": "off"
       }
     },
     "domains": {

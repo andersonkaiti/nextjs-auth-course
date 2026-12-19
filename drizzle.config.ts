@@ -2,8 +2,8 @@ import 'dotenv/config'
 import { defineConfig } from 'drizzle-kit'
 
 export default defineConfig({
-  out: './src/database/migrations',
-  schema: './src/database/schemas/index.ts',
+  out: './src/infra/database/migrations',
+  schema: './src/infra/database/schemas/index.ts',
   dialect: 'postgresql',
   dbCredentials: {
     url: process.env.DATABASE_URL ?? '',

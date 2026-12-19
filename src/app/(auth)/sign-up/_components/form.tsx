@@ -53,6 +53,7 @@ export function Form() {
           <Input
             id="password"
             type="password"
+            autoComplete="new-password"
             aria-invalid={!!errors.password}
             {...register('password')}
           />
@@ -64,6 +65,7 @@ export function Form() {
           <Input
             id="confirm-password"
             type="password"
+            autoComplete="new-password"
             aria-invalid={!!errors.confirmPassword}
             {...register('confirmPassword')}
           />
@@ -74,7 +76,7 @@ export function Form() {
 
         <Field>
           <Button type="submit" disabled={isSubmitting || isLoading}>
-            {isSubmitting && <Loader2 className="size-4 animate-spin" />}
+            {isLoading && <Loader2 className="size-4 animate-spin" />}
             Criar conta
           </Button>
           <FieldDescription className="text-center">
