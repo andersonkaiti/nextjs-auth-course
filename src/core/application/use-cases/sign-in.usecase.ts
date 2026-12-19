@@ -1,11 +1,14 @@
-import { env } from '@config/env'
+import type { IAuthGateway } from '@core/domain/gateways/auth.gateway'
+import type { IHashGateway } from '@core/domain/gateways/hash.gateway'
 import type { IUsersRepository } from '@core/domain/repositories/user.repository'
-import { compare } from 'bcryptjs'
-import jwt from 'jsonwebtoken'
 import { UnauthorizedError } from '../errors/unauthorized-error'
 
 export class SignInUseCase {
-  constructor(private readonly usersRepository: IUsersRepository) {}
+  constructor(
+    private readonly usersRepository: IUsersRepository,
+    private readonly authGateway: IAuthGateway,
+    private readonly hashGateway: IHashGateway,
+  ) {}
 
   async execute({
     email,
@@ -17,21 +20,16 @@ export class SignInUseCase {
       throw new UnauthorizedError('Invalid credentials')
     }
 
-    const isPasswordValid = await compare(password, existingUser.password)
+    const isPasswordValid = await this.hashGateway.compare(
+      password,
+      existingUser.password,
+    )
 
     if (!isPasswordValid) {
       throw new UnauthorizedError('Invalid credentials')
     }
 
-    const accessToken = jwt.sign(
-      {
-        sub: existingUser.id,
-      },
-      env.JWT_SECRET,
-      {
-        expiresIn: '1d',
-      },
-    )
+    const accessToken = this.authGateway.generate(existingUser.id)
 
     return {
       accessToken,

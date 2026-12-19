@@ -1,10 +1,13 @@
 import { User } from '@core/domain/entities/user.entity'
+import type { IHashGateway } from '@core/domain/gateways/hash.gateway'
 import type { IUsersRepository } from '@core/domain/repositories/user.repository'
-import { hash } from 'bcryptjs'
 import { ConflictError } from '../errors/conflict-error'
 
 export class SignUpUseCase {
-  constructor(private readonly usersRepository: IUsersRepository) {}
+  constructor(
+    private readonly usersRepository: IUsersRepository,
+    private readonly hashGateway: IHashGateway,
+  ) {}
 
   async execute({
     name,
@@ -17,7 +20,7 @@ export class SignUpUseCase {
       throw new ConflictError('E-mail already in use')
     }
 
-    const hashedPassword = await hash(password, 12)
+    const hashedPassword = await this.hashGateway.hash(password)
 
     const user = new User({
       name,

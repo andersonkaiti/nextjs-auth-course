@@ -1,6 +1,7 @@
 import { routeAdapter } from '@adapters/route.adapter'
 import { SignUpUseCase } from '@core/application/use-cases/sign-up.usecase'
 import { UsersRepository } from '@infra/database/repositories/users.repository'
+import { HashGateway } from '@infra/gateways/hash.gateway'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 
@@ -20,7 +21,8 @@ export const POST = routeAdapter({
   schema: signUpSchema,
   handler: async ({ name, email, password }) => {
     const usersRepository = new UsersRepository()
-    const useCase = new SignUpUseCase(usersRepository)
+    const hashGateway = new HashGateway()
+    const useCase = new SignUpUseCase(usersRepository, hashGateway)
 
     await useCase.execute({
       name,
