@@ -23,6 +23,7 @@ import {
   EllipsisVerticalIcon,
   LogOutIcon,
 } from 'lucide-react'
+import Link from 'next/link'
 
 export function NavUser({
   user,
@@ -93,10 +94,14 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOutIcon />
-              Log out
-            </DropdownMenuItem>
+            <DropdownMenuItem
+              render={
+                <Link href="/api/auth/sign-out" prefetch={false}>
+                  <LogOutIcon />
+                  Log out
+                </Link>
+              }
+            />
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
