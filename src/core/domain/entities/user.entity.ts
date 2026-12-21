@@ -16,4 +16,12 @@ export class User {
   constructor(params: IUserParams) {
     Object.assign(this, params)
   }
+
+  get profile() {
+    return {
+      id: this.id,
+      name: this.name,
+      email: this.email,
+    }
+  }
 }

@@ -12,5 +12,7 @@ export async function getAuthenticatedUser() {
     return null
   }
 
-  return makeUsersRepository().findUserById(userId)
+  const user = await makeUsersRepository().findUserById(userId)
+
+  return user?.profile ?? null
 }

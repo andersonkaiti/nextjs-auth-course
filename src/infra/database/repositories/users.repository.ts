@@ -1,4 +1,4 @@
-import type { User } from '@core/domain/entities/user.entity'
+import { User } from '@core/domain/entities/user.entity'
 import type { IUsersRepository } from '@core/domain/repositories/user.repository'
 import { eq } from 'drizzle-orm'
 import { db } from '..'
@@ -14,7 +14,7 @@ export class UsersRepository implements IUsersRepository {
       .where(eq(usersTable.id, id))
       .limit(1)
 
-    return user ?? null
+    return user ? new User(user) : null
   }
 
   async findUserByEmail(email: string) {
@@ -24,7 +24,7 @@ export class UsersRepository implements IUsersRepository {
       .where(eq(usersTable.email, email))
       .limit(1)
 
-    return user ?? null
+    return user ? new User(user) : null
   }
 
   async create({ id, name, email, password }: User): Promise<void> {
