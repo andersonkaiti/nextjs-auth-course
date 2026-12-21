@@ -11,22 +11,18 @@ import {
 } from '@components/ui/sidebar'
 import {
   CameraIcon,
-  ChartBarIcon,
   CircleHelpIcon,
   CommandIcon,
   DatabaseIcon,
   FileChartColumnIcon,
   FileIcon,
   FileTextIcon,
-  FolderIcon,
-  LayoutDashboardIcon,
-  ListIcon,
   SearchIcon,
   Settings2Icon,
-  UsersIcon,
 } from 'lucide-react'
 import Link from 'next/link'
 import type { ComponentProps } from 'react'
+import { mainNavigation } from '../_constants/main-navigation'
 import { NavDocuments } from './nav-documents'
 import { NavMain } from './nav-main'
 import { NavSecondary } from './nav-secondary'
@@ -38,33 +34,6 @@ const data = {
     email: 'm@example.com',
     avatar: '/avatars/shadcn.jpg',
   },
-  navMain: [
-    {
-      title: 'Dashboard',
-      url: '#',
-      icon: <LayoutDashboardIcon />,
-    },
-    {
-      title: 'Lifecycle',
-      url: '#',
-      icon: <ListIcon />,
-    },
-    {
-      title: 'Analytics',
-      url: '#',
-      icon: <ChartBarIcon />,
-    },
-    {
-      title: 'Projects',
-      url: '#',
-      icon: <FolderIcon />,
-    },
-    {
-      title: 'Team',
-      url: '#',
-      icon: <UsersIcon />,
-    },
-  ],
   navClouds: [
     {
       title: 'Capture',
@@ -165,7 +134,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain items={mainNavigation} />
         <NavDocuments items={data.documents} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>

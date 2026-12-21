@@ -9,7 +9,10 @@ import {
   SidebarMenuItem,
 } from '@components/ui/sidebar'
 import { CirclePlusIcon, MailIcon } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
+import { isActiveRoute } from '../_utils/is-active-route'
 
 export function NavMain({
   items,
@@ -20,6 +23,8 @@ export function NavMain({
     icon?: ReactNode
   }[]
 }) {
+  const pathname = usePathname()
+
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
@@ -45,7 +50,11 @@ export function NavMain({
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title}>
+              <SidebarMenuButton
+                tooltip={item.title}
+                isActive={isActiveRoute(pathname, item.url)}
+                render={<Link href={item.url} />}
+              >
                 {item.icon}
                 <span>{item.title}</span>
               </SidebarMenuButton>
