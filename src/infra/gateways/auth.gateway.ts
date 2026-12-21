@@ -4,14 +4,6 @@ import jwt from 'jsonwebtoken'
 
 export class AuthGateway implements IAuthGateway {
   generate(sub: string): string {
-    return jwt.sign(
-      {
-        sub,
-      },
-      env.JWT_SECRET,
-      {
-        expiresIn: '1d',
-      },
-    )
+    return jwt.sign({ sub }, env.JWT_SECRET, { expiresIn: '1d' })
   }
 }

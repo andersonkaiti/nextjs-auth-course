@@ -1,8 +1,6 @@
 import { routeAdapter } from '@adapters/route.adapter'
-import { SignInUseCase } from '@core/application/use-cases/sign-in.usecase'
-import { UsersRepository } from '@infra/database/repositories/users.repository'
-import { AuthGateway } from '@infra/gateways/auth.gateway'
-import { HashGateway } from '@infra/gateways/hash.gateway'
+import { ACCESS_TOKEN_COOKIE } from '@auth/constants'
+import { makeSignInUseCase } from '@infra/factories/make-sign-in-use-case'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 
@@ -19,10 +17,7 @@ const SEVEN_DAYS = 7 * ONE_DAY
 export const POST = routeAdapter({
   schema: signInSchema,
   handler: async ({ email, password }) => {
-    const usersRepository = new UsersRepository()
-    const authGateway = new AuthGateway()
-    const hashGateway = new HashGateway()
-    const useCase = new SignInUseCase(usersRepository, authGateway, hashGateway)
+    const useCase = makeSignInUseCase()
 
     const { accessToken } = await useCase.execute({
       email,
@@ -31,7 +26,7 @@ export const POST = routeAdapter({
 
     const response = new NextResponse(null, { status: 204 })
 
-    response.cookies.set('accessToken', accessToken, {
+    response.cookies.set(ACCESS_TOKEN_COOKIE, accessToken, {
       httpOnly: true,
       maxAge: SEVEN_DAYS,
       path: '/',

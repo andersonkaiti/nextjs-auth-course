@@ -8,13 +8,13 @@ export class UsersRepository implements IUsersRepository {
   private readonly database = db
 
   async findUserByEmail(email: string) {
-    const [existingUser] = await this.database
+    const [user] = await this.database
       .select()
       .from(usersTable)
       .where(eq(usersTable.email, email))
       .limit(1)
 
-    return existingUser ?? null
+    return user ?? null
   }
 
   async create({ id, name, email, password }: User): Promise<void> {
