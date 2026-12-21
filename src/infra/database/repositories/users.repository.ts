@@ -7,6 +7,16 @@ import { usersTable } from '../schemas'
 export class UsersRepository implements IUsersRepository {
   private readonly database = db
 
+  async findUserById(id: string) {
+    const [user] = await this.database
+      .select()
+      .from(usersTable)
+      .where(eq(usersTable.id, id))
+      .limit(1)
+
+    return user ?? null
+  }
+
   async findUserByEmail(email: string) {
     const [user] = await this.database
       .select()

@@ -1,0 +1,16 @@
+import { makeAuthGateway } from '@infra/factories/make-auth-gateway'
+import { makeUsersRepository } from '@infra/factories/make-users-repository'
+import { cookies } from 'next/headers'
+import { ACCESS_TOKEN_COOKIE } from './constants'
+
+export async function getAuthenticatedUser() {
+  const cookieStore = await cookies()
+  const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value ?? ''
+  const userId = makeAuthGateway().verify(token)
+
+  if (!userId) {
+    return null
+  }
+
+  return makeUsersRepository().findUserById(userId)
+}
